@@ -239,11 +239,11 @@ class HubrisVideo:
         job = client.request("POST", "/videos", json=body, headers={"Idempotency-Key": str(uuid.uuid4())}, timeout=120)
         video_id = job.get("id")
         if not video_id:
-            raise HubrisError("Hubris API did not return a video id; check https://hubris.pw/logs before retrying")
+            raise HubrisError("Hubris API did not return a video id; check https://hubris.pro/logs before retrying")
         try:
             path = self._wait_and_download(video_id, job, unique_id)
         except HubrisError as error:
-            raise HubrisError(f"{error} (video {video_id}, see https://hubris.pw/logs)", error.status) from error
+            raise HubrisError(f"{error} (video {video_id}, see https://hubris.pro/logs)", error.status) from error
         return (VideoFromFile(str(path)), str(path))
 
     def _wait_and_download(self, video_id, job, unique_id):

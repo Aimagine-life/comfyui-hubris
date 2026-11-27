@@ -145,7 +145,7 @@ def test_tensor_to_data_urls_limits_and_encodes_jpeg():
 def test_missing_key_explains_where_to_put_it(monkeypatch, tmp_path):
     monkeypatch.delenv("HUBRIS_API_KEY", raising=False)
     monkeypatch.setattr(client, "KEY_FILE", tmp_path / "hubris_api_key.txt")
-    with pytest.raises(HubrisError, match="hubris.pw/keys"):
+    with pytest.raises(HubrisError, match="hubris.pro/keys"):
         client.get_api_key()
 
 

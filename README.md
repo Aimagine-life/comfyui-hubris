@@ -1,6 +1,6 @@
 # Hubris nodes for ComfyUI
 
-Text, image, video and speech models from [Hubris](https://hubris.pw) inside ComfyUI, with one API key:
+Text, image, video and speech models from [Hubris](https://hubris.pro) inside ComfyUI, with one API key:
 
 - **Hubris Chat**: hundreds of text models (Gemini, GPT, Claude, DeepSeek, Qwen and more). Takes images too, so it can write prompts, caption frames or describe a picture.
 - **Hubris Image**: generate and edit images with Nano Banana, GPT Image, FLUX, Seedream, Recraft, Grok Imagine, Qwen Image and others. Reference images go in through `reference_images`.
@@ -30,7 +30,7 @@ No extra Python packages are needed on a current ComfyUI (the video and speech n
 
 ## API key
 
-Create a key at [hubris.pw/keys](https://hubris.pw/keys), then either:
+Create a key at [hubris.pro/keys](https://hubris.pro/keys), then either:
 
 - paste it into `ComfyUI/user/hubris_api_key.txt` (one line, works without a restart, survives node updates), or
 - set the `HUBRIS_API_KEY` environment variable and restart ComfyUI.
@@ -46,11 +46,11 @@ The key is never stored in workflows, so you can share them safely.
 - **Speech**: leave `voice` empty to use the model's first voice. A wrong voice name returns an error that lists the available voices.
 - Vector (SVG) image models are left out of the list, because ComfyUI images are raster.
 
-Prices are per request in rubles and are listed in the [catalog](https://hubris.pw/models). Every request shows up in your [request log](https://hubris.pw/logs) as **ComfyUI**.
+Prices are per request in rubles and are listed in the [catalog](https://hubris.pro/models). Every request shows up in your [request log](https://hubris.pro/logs) as **ComfyUI**.
 
 ## На русском
 
-Узлы Hubris для ComfyUI: текст, картинки, видео и озвучка через один ключ, оплата в рублях. Ключ создаётся на [hubris.pw/keys](https://hubris.pw/keys). Вставьте его в файл `hubris_api_key.txt` в папке узла или задайте переменную `HUBRIS_API_KEY`. Подробная инструкция: [hubris.pw/docs/integrations/comfyui](https://hubris.pw/docs/integrations/comfyui).
+Узлы Hubris для ComfyUI: текст, картинки, видео и озвучка через один ключ, оплата в рублях. Ключ создаётся на [hubris.pro/keys](https://hubris.pro/keys). Вставьте его в файл `hubris_api_key.txt` в папке узла или задайте переменную `HUBRIS_API_KEY`. Подробная инструкция: [hubris.pro/docs/integrations/comfyui](https://hubris.pro/docs/integrations/comfyui).
 
 ## License
 

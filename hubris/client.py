@@ -9,11 +9,11 @@ from typing import Any, Callable
 
 import requests
 
-BASE_URL = os.environ.get("HUBRIS_BASE_URL", "https://api.hubris.pw/v1").rstrip("/")
+BASE_URL = os.environ.get("HUBRIS_BASE_URL", "https://api.hubris.pro/v1").rstrip("/")
 PACKAGE_DIR = Path(__file__).resolve().parent.parent
 KEY_NAME = "hubris_api_key.txt"
 KEY_FILE = PACKAGE_DIR / KEY_NAME  # older installs; lost when the node is updated
-USER_AGENT = "comfyui-hubris/1.0.1"
+USER_AGENT = "comfyui-hubris/1.0.2"
 
 
 def _user_key_file() -> Path | None:
@@ -29,7 +29,7 @@ def _user_key_file() -> Path | None:
 def _key_help() -> str:
     place = _user_key_file() or KEY_FILE
     return (
-        "Hubris API key not found. Create a key at https://hubris.pw/keys and paste it into "
+        "Hubris API key not found. Create a key at https://hubris.pro/keys and paste it into "
         f"{place} (one line, works right away) or set the HUBRIS_API_KEY environment "
         "variable and restart ComfyUI."
     )
@@ -102,7 +102,7 @@ def request(
     except requests.Timeout as exc:
         raise HubrisError(
             "Hubris API did not answer in time. The request may still have run and been billed; "
-            "check https://hubris.pw/logs before retrying"
+            "check https://hubris.pro/logs before retrying"
         ) from exc
     except requests.RequestException as exc:
         raise HubrisError(f"Cannot reach Hubris API: {exc.__class__.__name__}") from exc
